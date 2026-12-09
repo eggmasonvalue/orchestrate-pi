@@ -13,11 +13,11 @@ description: Orchestrate the `pi` coding agent CLI from a shell—one-shot tasks
 
 Pi installations vary widely in installed extension tools, skills, MCP servers, and models. All discovery commands below make zero LLM calls:
 
-- **Tools, skills, prompt templates, extension commands, default model, and trust state** (bundled read-only extension `scripts/inspect.ts`, resolved relative to this skill's directory):
+- **Tools, skills, prompt templates, default model, and trust state** (bundled read-only extension `scripts/inspect.ts`, resolved relative to this skill's directory):
   ```bash
   pi -p --no-session --offline -e <skill-dir>/scripts/inspect.ts </dev/null
   ```
-  Prints JSON with `cwd`, `projectTrusted`, `defaultModel`, `tools` (`name`, `active`, `exposure`, `source`, `description`), `skills` (`name`, `command`, `auto`, `scope`, `description`), `prompts`, and `extensionCommands`. Accepts any Pi flag (`--approve`, `--tools`, `--no-mcp`, `--agent-dir`; omit `-ne` so discovered extensions load).
+  Prints JSON with `cwd`, `projectTrusted`, `defaultModel`, `tools` (`name`, `active`, `exposure`, `source`, `description`), `skills` (`name`, `command`, `auto`, `scope`, `description`), and `prompts`. Accepts any Pi flag (`--approve`, `--tools`, `--no-mcp`, `--agent-dir`; omit `-ne` so discovered extensions load). Extension slash commands are deliberately omitted: Pi exposes no headless-safe metadata for them (`SlashCommandInfo` is only name/description/source/sourceInfo, and `registerCommand` has no mode flag), and in print/JSON mode (`hasUI` false) their TUI/dialog calls are no-ops—`pi -p "/cmd"` silently does nothing and exits 0. Use the extension's tools (in `tools`) instead; a human can list them via interactive autocomplete.
   - Skills with `auto: false` (`disable-model-invocation: true`) are hidden from Pi's automatic skill list—trigger them explicitly by prefixing the prompt with their `command` (e.g. `pi -p "/skill:name <request>" </dev/null`). Prompt templates (`/name`) expand the same way.
 - **Authenticated models & readiness**: `pi --list-models [search]` (provider, ID, context window, max output, thinking, images) and `pi auth check --provider <provider> --json` (exit `0` ready, `1` not_ready, `2` invalid).
 - **MCP server status & connection errors**: `pi mcp list --json`.

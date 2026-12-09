@@ -27,6 +27,13 @@ export default function (pi: ExtensionAPI) {
 
     const commands = pi.getCommands();
 
+    // Deliberately omit source:"extension" commands. SlashCommandInfo carries only
+    // name/description/source/sourceInfo — Pi exposes no headless-safe vs TUI-only
+    // metadata on RegisteredCommand or its listing — and in this print-mode context
+    // (ctx.hasUI === false) such handlers' UI calls (custom/select/editor/notify/...)
+    // are no-ops, so listing them invites silent no-op invocations via `pi -p "/cmd"`.
+    // Their agent-usable surface is the tools above. Skills/prompts stay: both are
+    // pure text expansion in prompt() in every mode.
     const skills = commands
       .filter((c) => c.source === "skill")
       .map((c) => {
@@ -48,14 +55,6 @@ export default function (pi: ExtensionAPI) {
         description: firstLine(c.description),
       }));
 
-    const extensionCommands = commands
-      .filter((c) => c.source === "extension")
-      .map((c) => ({
-        command: `/${c.name}`,
-        scope: c.sourceInfo?.scope,
-        description: firstLine(c.description),
-      }));
-
     const defaultModel = ctx.model
       ? {
           provider: ctx.model.provider,
@@ -71,7 +70,6 @@ export default function (pi: ExtensionAPI) {
       tools,
       skills,
       prompts,
-      extensionCommands,
     };
 
     // Write directly to fd 1: Pi's print-mode output guard redirects process.stdout.write to stderr.
