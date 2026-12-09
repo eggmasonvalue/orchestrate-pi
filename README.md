@@ -16,10 +16,8 @@ An [Agent Skill](https://agentskills.io) that lets any shell-capable coding agen
 
 ## Installation
 
-Place this repository in your agent's skills directory (for example `~/.agents/skills/orchestrate-pi` or `.agents/skills/orchestrate-pi`):
-
 ```bash
-git clone https://github.com/eggmasonvalue/orchestrate-pi.git ~/.agents/skills/orchestrate-pi
+npx skills add eggmasonvalue/orchestrate-pi
 ```
 
 Requires [`pi`](https://pi.dev) on `PATH`.
