@@ -1,6 +1,7 @@
 ---
 name: orchestrate-pi
 description: Orchestrate the `pi` coding agent CLI from a shell—one-shot tasks, multi-turn resumable sessions, parallel workers, cross-model delegation, JSON event streaming, or bidirectional RPC control. Use whenever delegating work to `pi`, running `pi` non-interactively, fanning out subtasks across `pi` instances, or invoking another model/provider through `pi`.
+disable-model-invocation: true
 ---
 
 # Orchestrating Pi
